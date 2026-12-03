@@ -14,8 +14,7 @@ que cada push a main es un release.
 - En el computador de un cliente no se instala nada: produce en la nube.
   El instalador de Windows se retiro el 2026-12-03 (decision de Carlos) y
   no se vuelve a proponer instalar un Linux ni otro sistema en la maquina
-  de nadie. `windows/desinstalar.ps1` queda solo para limpiar los que se
-  prepararon antes.
+  de nadie.
 - El skill instalado en este Mac (`~/.claude/skills/video-engine`) es un
   clon de este repo: tras un push, `git pull` ahi para tenerlo al dia.
 - Las reglas compartidas de la casa estan en `AGENTS.md` del repo de la

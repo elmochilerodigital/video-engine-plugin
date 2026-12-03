@@ -55,10 +55,6 @@ sesión de Claude Code en la nube de Anthropic. El instalador que preparaba
 el computador con un Linux adentro se retiró el 2026-12-03 y no vuelve: el
 motor no pide instalar ningún sistema en el computador de nadie.
 
-Si un computador quedó preparado con ese instalador de antes, se deja como
-estaba, sin perder nada de la persona, con
-[windows/README-desinstalar.md](windows/README-desinstalar.md).
-
 ## Cómo funciona
 
 - El **motor** (privado) y la **marca** (Supabase) se jalan frescos con tu

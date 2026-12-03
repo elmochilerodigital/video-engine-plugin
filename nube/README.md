@@ -6,7 +6,7 @@ Tres bloques, los tres copiados tal cual en el entorno de claude.ai/code
 ## 1 · Dominios permitidos (`dominios.txt`)
 
 Red del entorno en **Custom**, con la casilla "incluir la lista de
-gestores de paquetes" marcada (ahí viven los mirrors de Ubuntu, PyPI y
+gestores de paquetes" marcada (ahí viven los mirrors de apt, PyPI y
 GitHub que el script de preparación necesita), y estos dominios, uno por
 línea:
 

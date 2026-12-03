@@ -54,7 +54,7 @@ fontconfig fonts-noto-color-emoji fonts-dejavu-core fonts-liberation2"
 if [ "$PLATAFORMA" = linux ]; then
   faltan_apt=()
   for p in $APT_PAQUETES; do
-    # Ubuntu 24.04 renombró varias librerías con el sufijo t64 (libasound2,
+    # Las versiones nuevas de apt renombraron varias librerías con el sufijo t64 (libasound2,
     # libatk, libcups...): cualquiera de los dos nombres sirve.
     base_p="${p%t64}"
     dpkg -s "$base_p" >/dev/null 2>&1 || dpkg -s "${base_p}t64" >/dev/null 2>&1 || faltan_apt+=("$p")
@@ -62,7 +62,7 @@ if [ "$PLATAFORMA" = linux ]; then
   if [ ${#faltan_apt[@]} -gt 0 ]; then
     echo "· Faltan librerías del sistema: ${faltan_apt[*]}"
     [ -n "$REVISAR" ] && exit 1
-    # libasound2t64 no existe en Ubuntu 22.04: ahí se pide libasound2.
+    # libasound2t64 no existe en las versiones anteriores: ahí se pide libasound2.
     apt_lista="$(printf '%s ' "${faltan_apt[@]}")"
     if ! apt-cache show libasound2t64 >/dev/null 2>&1; then apt_lista="${apt_lista/libasound2t64/libasound2}"; fi
     cmd="sudo apt-get update && sudo apt-get install -y ${apt_lista}"
