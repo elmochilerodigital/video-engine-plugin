@@ -200,10 +200,18 @@ que la precede, y la salida 150 ms después de la última, dentro del
 silencio que la sigue. Nunca dentro de una palabra. La línea `Para el plan`
 es lo que se copia a `tramos`.
 
-Si `ajustar` avisa que no hay silencio (la frase está pegada a la anterior
-o a la siguiente), el borde va a sonar cortado. Se mueve a la frase vecina
-que sí tenga pausa. Solo si no existe, se acepta y se mira con lupa en la
-verificación.
+Si `ajustar` avisa que no hay pausa entre dos palabras (pasa mucho: la
+gente habla de corrido y una guía puede pedir justo ese borde), corre el
+borde 200 ms hacia la palabra vecina para no comerse la que se quiere. El
+tiempo que da la transcripción llega tarde al arranque real de una palabra
+pegada a otra. Ese borde se acepta y se mira en la verificación: si se coló
+la palabra vecina sale como "sobra", y entonces se mueve a la frase de al
+lado que sí tenga pausa. Sin guía, se prefiere desde el principio una frase
+que empiece y termine en pausa.
+
+Los tiempos aproximados que se le dan a `ajustar` no tienen que acertar el
+centro de la palabra: si el inicio o el fin cae dentro de una palabra, la
+toma entera.
 
 ### Reglas de corte
 

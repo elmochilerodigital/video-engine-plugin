@@ -59,6 +59,11 @@ import urllib.request
 AIRE_ANTES = 0.08      # segundos de aire antes de la primera palabra
 AIRE_DESPUES = 0.15    # segundos de aire después de la última
 TOLERANCIA = 0.30      # cuánto se le cree de más o de menos al tiempo de una palabra
+# Sin pausa medida entre dos palabras, el tiempo que da la transcripción llega
+# tarde al arranque real y corto al final (medido en una llamada real: de 130
+# a 370 ms). El borde se corre esto hacia la palabra vecina para no comerse
+# la que se quiere; si se cuela la vecina, la verificación lo dice.
+PEGADO = 0.20
 DUR_MIN, DUR_MAX = 25.0, 55.0   # duración en bruto por defecto del método
 
 # Reglas que el servidor rechaza (docs/testimonios-contrato.md de la web).
@@ -446,6 +451,12 @@ def ajustar_tramo(palabras, sil, a, b):
     if not idx:
         raise Fallo("No hay palabras entre %s y %s: mira qué se dice ahí con `testimonio.py palabras`." % (reloj(a), reloj(b)))
     i, j = idx[0], idx[-1]
+    # Un borde aproximado que cae DENTRO de una palabra la pide entera: basta
+    # señalar la primera y la última palabra, no acertarles el centro.
+    if i > 0 and palabras[i - 1].s_ini < a < palabras[i - 1].s_fin - 0.02:
+        i -= 1
+    if j + 1 < len(palabras) and palabras[j + 1].s_ini + 0.02 < b < palabras[j + 1].s_fin:
+        j += 1
     pri, ult = palabras[i], palabras[j]
     antes = palabras[i - 1] if i > 0 else None
     luego = palabras[j + 1] if j + 1 < len(palabras) else None
@@ -460,12 +471,19 @@ def ajustar_tramo(palabras, sil, a, b):
         nota_e = "%d ms antes de «%s» · silencio de %.2f s (%s a %s)" % (round((s1 - entrada) * 1000), pri.txt, s1 - s0, seg(s0), seg(s1))
     else:
         tope = antes.s_fin if antes else 0.0
-        entrada = max(pri.s_ini - AIRE_ANTES, tope, 0.0)
         hueco = pri.s_ini - tope
+        if antes and hueco < AIRE_ANTES:
+            # Pegada a la palabra anterior: se entra un poco antes, sin pasar
+            # de la mitad de esa palabra (así no entra al texto del clip).
+            entrada = max(pri.s_ini - PEGADO, antes.medio + 0.03, 0.0)
+            entrada = min(entrada, pri.s_ini)
+        else:
+            entrada = max(pri.s_ini - AIRE_ANTES, tope, 0.0)
         nota_e = "%d ms antes de «%s» · sin silencio medido" % (round((pri.s_ini - entrada) * 1000), pri.txt)
         if antes and hueco < AIRE_ANTES:
-            avisos.append("la entrada queda pegada a «%s» (pausa de %d ms): puede oírse el final de esa palabra. "
-                          "Mejor entra en una frase que venga después de una pausa." % (antes.txt, round(max(hueco, 0) * 1000)))
+            avisos.append("no hay pausa entre «%s» y «%s»: la entrada se adelanta %d ms para no comerse el arranque. "
+                          "Puede colarse el final de «%s»; mira ese borde en la verificación."
+                          % (antes.txt, pri.txt, round((pri.s_ini - entrada) * 1000), antes.txt))
         elif antes:
             avisos.append("antes de «%s» hay una pausa corta (%d ms) que no llega a silencio medido: se puede usar, "
                           "confírmalo en la verificación." % (pri.txt, round(hueco * 1000)))
@@ -479,12 +497,17 @@ def ajustar_tramo(palabras, sil, a, b):
         nota_s = "%d ms después de «%s» · silencio de %.2f s (%s a %s)" % (round((salida - s0) * 1000), ult.txt, s1 - s0, seg(s0), seg(s1))
     else:
         tope = luego.s_ini if luego else ult.s_fin + AIRE_DESPUES
-        salida = max(min(ult.s_fin + AIRE_DESPUES, tope), ult.s_fin)
         hueco = tope - ult.s_fin
+        if luego and hueco < AIRE_DESPUES:
+            salida = min(ult.s_fin + PEGADO, luego.medio - 0.03)
+            salida = max(salida, ult.s_fin)
+        else:
+            salida = max(min(ult.s_fin + AIRE_DESPUES, tope), ult.s_fin)
         nota_s = "%d ms después de «%s» · sin silencio medido" % (round((salida - ult.s_fin) * 1000), ult.txt)
         if luego and hueco < AIRE_DESPUES:
-            avisos.append("la salida queda pegada a «%s» (pausa de %d ms): puede oírse el arranque de esa palabra. "
-                          "Mejor sal en una frase que termine en pausa." % (luego.txt, round(max(hueco, 0) * 1000)))
+            avisos.append("no hay pausa entre «%s» y «%s»: la salida se alarga %d ms para no cortar el final. "
+                          "Puede colarse el arranque de «%s»; mira ese borde en la verificación."
+                          % (ult.txt, luego.txt, round((salida - ult.s_fin) * 1000), luego.txt))
 
     pausas = []
     for s0, s1 in sil:
@@ -669,6 +692,16 @@ def validar(plan, palabras, sil, hay_sil, duracion, lo, hi, imprimir=True):
                     det.append("%s en silencio" % cual)
                     continue
                 cortada = next((w for w in palabras if w.s_ini + 0.02 < t < w.s_fin - 0.02), None)
+                # El borde que `ajustar` corre hacia la palabra vecina cuando
+                # no hay pausa no es un corte a media palabra: es un aviso.
+                if cortada is not None and idx:
+                    vecina = (cual == "entrada" and 0 <= palabras[idx[0]].s_ini - t <= PEGADO + 0.01 and cortada.medio < t) or \
+                             (cual == "salida" and 0 <= t - palabras[idx[-1]].s_fin <= PEGADO + 0.01 and cortada.medio > t)
+                    if vecina:
+                        av.append("tramo %d: la %s (%s) va pegada a «%s», sin pausa. Mira ese borde en la verificación"
+                                  % (k, cual, seg(t), cortada.txt))
+                        det.append("%s pegada" % cual)
+                        continue
                 if cortada is not None:
                     err.append("tramo %d: la %s (%s) cae dentro de la palabra «%s» (%s a %s). Usa `ajustar`"
                                % (k, cual, seg(t), cortada.txt, seg(cortada.s_ini), seg(cortada.s_fin)))
