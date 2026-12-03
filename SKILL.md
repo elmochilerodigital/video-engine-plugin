@@ -78,38 +78,17 @@ Solo cuando la carpeta NO existe; si existe, se sigue donde iba. Lo que
 dice ese script al terminar indica si el diseño volvió entero o si hay que
 diseñar de nuevo.
 
-En la nube no aplica nada de lo que sigue sobre Windows, Homebrew o la
-llave en `~/.ia-nomads/config`: eso es para el computador de la persona.
+En la nube no aplica nada de lo que sigue sobre Homebrew o la llave en
+`~/.ia-nomads/config`: eso es para un Mac del equipo.
 
-## Windows: preparar el computador (la sesión lo corre, no la persona)
+## Windows: no se prepara el computador
 
-Si esta sesión corre en Windows (PowerShell o Git Bash, no dentro de WSL),
-el motor no puede correr aquí: corre en Linux, igual que en la nube. La
-sesión prepara el computador sola con el instalador de Windows:
-
-```powershell
-irm https://raw.githubusercontent.com/elmochilerodigital/video-engine-plugin/main/windows/instalar.ps1 -OutFile "$env:TEMP\instalar.ps1"
-powershell -ExecutionPolicy Bypass -File "$env:TEMP\instalar.ps1"
-```
-
-Se corre las veces que haga falta y su código de salida dice qué sigue. A
-la persona se le habla en palabras simples, nunca de comandos:
-
-- **10**: pedirle que reinicie el computador y, al volver, que abra Claude
-  y diga "sigamos preparando el computador". Antes de eso Windows le pidió
-  permiso de administrador: si no dijo Sí, el código es 1 y se repite.
-- **11**: se le abrió una ventana negra de Ubuntu. Explicarle que escriba su
-  nombre en minúscula, Enter, y una contraseña dos veces (no se ve al
-  escribir), que cierre la ventana y diga "sigamos". Luego se vuelve a correr.
-- **0**: listo. Explicarle cómo trabajar desde ahora: en la pestaña Code,
-  sesión nueva, en el selector de entorno elegir **WSL › Ubuntu**, y como
-  carpeta `videos` o la del video. El footage se deja en la carpeta "Videos
-  IA Nomads" del escritorio. Desde esa sesión dentro de Ubuntu se dice
-  "iniciemos el entrenamiento de <marca>" y sigue el flujo normal de abajo.
-
-Si la persona trae la frase de entrenamiento en una sesión de Windows,
-primero se prepara el computador y se le explica que el entrenamiento se
-abre en una sesión de Ubuntu.
+Si esta sesión corre en Windows, no se instala nada y no se intenta correr
+el motor aquí. A la persona se le dice, en palabras simples, que en Windows
+el video se hace en una sesión en la nube y se le acompaña con los pasos de
+`docs/onboarding-nube.md` (crear el entorno una vez y pedir el video por el
+ID de la tarjeta). Nunca se le propone instalar un Linux, una máquina
+virtual ni ningún otro sistema en su computador.
 
 ## Paso 0 · Preparar la máquina (la sesión lo corre, una vez)
 
@@ -129,16 +108,11 @@ códigos de salida:
   librerías con `sudo apt-get`). Se le pasa a la persona el comando EXACTO
   que el script imprime para que lo pegue en su terminal, y se vuelve a
   correr `preparar.sh`, que sigue desde donde quedó.
-- **3**: es Windows sin WSL (PowerShell o Git Bash). El motor corre en
-  Linux, igual que en la nube: en Windows eso es WSL con Ubuntu, y Claude
-  Code se instala y se abre DENTRO de Ubuntu. Se le explican a la persona
-  los pasos que el script imprime y no se sigue hasta que la sesión corra
-  dentro de Ubuntu.
+- **3**: es Windows. Aquí no se instala nada: se trabaja en una sesión en
+  la nube (`docs/onboarding-nube.md`). No se sigue con los pasos de abajo.
 
-En WSL el footage va dentro de Ubuntu (`~/…`), no en `/mnt/c/…`: funciona
-pero cada lectura cruza al disco de Windows y los renders van mucho más
-lentos. Las herramientas de render (Remotion) no van aquí: el motor las
-instala solo en el primer paso que corra en esta máquina.
+Las herramientas de render (Remotion) no van aquí: el motor las instala
+solo en el primer paso que corra en esta máquina.
 
 ## Paso 1 · Asegurar la llave (una vez por máquina)
 

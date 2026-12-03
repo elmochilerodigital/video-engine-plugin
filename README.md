@@ -48,29 +48,16 @@ exacto para que lo pegues tú) y te pide la llave que te dio IA Nomads, que
 guarda en `~/.ia-nomads/config`. Sin una llave válida, el motor y la marca
 no se descargan (401).
 
-## Windows (equipo; ya no es el camino de los clientes)
+## Windows
 
-Desde 2026-10 los clientes producen en la nube (arriba). El instalador de
-Windows sigue aquí para el equipo: el motor corre en Linux, igual que en la
-nube, y en Windows eso es WSL con Ubuntu. En una sesión de Claude en Windows
-se dice "prepara este computador para el motor de video de IA Nomads" y la
-sesión corre el instalador:
+En Windows no se instala nada: se produce en la nube (arriba), con una
+sesión de Claude Code en la nube de Anthropic. El instalador que preparaba
+el computador con un Linux adentro se retiró el 2026-12-03 y no vuelve: el
+motor no pide instalar ningún sistema en el computador de nadie.
 
-```powershell
-irm https://raw.githubusercontent.com/elmochilerodigital/video-engine-plugin/main/windows/instalar.ps1 -OutFile "$env:TEMP\instalar.ps1"
-powershell -ExecutionPolicy Bypass -File "$env:TEMP\instalar.ps1"
-```
-
-Se corre las veces que haga falta; su código de salida dice qué sigue:
-
-- **10**: WSL quedó instalado. La persona reinicia y vuelve a decir "sigamos preparando el computador".
-- **11**: se abrió la ventana de Ubuntu para crear su usuario (nombre en minúscula y una contraseña). La persona la cierra y dice "sigamos".
-- **0**: listo. Desde ahora se trabaja en una sesión nueva con el entorno WSL › Ubuntu, carpeta `videos`. El footage va en la carpeta "Videos IA Nomads" del escritorio.
-- **1**: algo falló; el mensaje dice qué.
-
-A la persona se le habla en palabras simples, nunca de comandos.
-
-Para quitar el motor de un Windows y dejarlo como estaba, sin perder nada de la persona: [windows/README-desinstalar.md](windows/README-desinstalar.md).
+Si un computador quedó preparado con ese instalador de antes, se deja como
+estaba, sin perder nada de la persona, con
+[windows/README-desinstalar.md](windows/README-desinstalar.md).
 
 ## Cómo funciona
 

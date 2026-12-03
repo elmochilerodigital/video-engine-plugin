@@ -6,13 +6,11 @@
 #
 # Dónde corre:
 #   macOS            Homebrew.
-#   Linux y Windows  el motor corre en Linux (es el mismo de la nube). En
-#                    Windows eso es WSL con Ubuntu: Claude Code se instala y
-#                    se abre DENTRO de Ubuntu, no en PowerShell. Ahí se usa
-#                    apt para las librerías del sistema y Homebrew para node,
+#   Linux            apt para las librerías del sistema y Homebrew para node,
 #                    ffmpeg y whisper-cpp (mismas herramientas que el Mac).
-#   Windows sin WSL  (Git Bash, PowerShell) no corre el motor: el script lo
-#                    dice y explica cómo entrar a WSL.
+#   Windows          no se instala nada, tampoco un Linux dentro de Windows:
+#                    se trabaja en una sesión en la nube. El script lo dice
+#                    y sale con código 3.
 #
 # Lo que pide contraseña (apt con sudo, el instalador de Homebrew) no lo
 # puede teclear la sesión: el script imprime el comando exacto para que la
@@ -34,11 +32,10 @@ case "$SISTEMA" in
   *) PLATAFORMA=desconocida ;;
 esac
 
-if [ "$PLATAFORMA" = windows ] || [ "$PLATAFORMA" = desconocida ]; then
-  echo "✗ El motor no corre directo en Windows: corre dentro de WSL, con Ubuntu."
-  echo "  Correr el instalador de Windows (PowerShell) y seguir su código de salida:"
-  echo '  irm https://raw.githubusercontent.com/elmochilerodigital/video-engine-plugin/main/windows/instalar.ps1 -OutFile "$env:TEMP\instalar.ps1"'
-  echo '  powershell -ExecutionPolicy Bypass -File "$env:TEMP\instalar.ps1"'
+if [ "$PLATAFORMA" = windows ] || [ "$PLATAFORMA" = wsl ] || [ "$PLATAFORMA" = desconocida ]; then
+  echo "✗ En Windows no se instala nada para el motor: el video se hace en una sesión en la nube."
+  echo "  Los pasos están en docs/onboarding-nube.md del skill (crear el entorno una vez y pedir el video por el ID de la tarjeta)."
+  echo "  Nunca se instala un Linux ni otro sistema dentro del computador."
   exit 3
 fi
 
@@ -49,12 +46,12 @@ if ! command -v brew >/dev/null 2>&1; then
   done
 fi
 
-# ── Linux / WSL: librerías del sistema (las del Dockerfile de la nube) ──
+# ── Linux: librerías del sistema (las del Dockerfile de la nube) ──
 APT_PAQUETES="build-essential curl git file procps python3 python3-pip bc xz-utils ca-certificates \
 libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 \
 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 \
 fontconfig fonts-noto-color-emoji fonts-dejavu-core fonts-liberation2"
-if [ "$PLATAFORMA" = wsl ] || [ "$PLATAFORMA" = linux ]; then
+if [ "$PLATAFORMA" = linux ]; then
   faltan_apt=()
   for p in $APT_PAQUETES; do
     # Ubuntu 24.04 renombró varias librerías con el sufijo t64 (libasound2,
@@ -73,7 +70,7 @@ if [ "$PLATAFORMA" = wsl ] || [ "$PLATAFORMA" = linux ]; then
       echo "── Instalando librerías del sistema ──"
       eval "$cmd"
     else
-      echo "✗ Instalar las librerías del sistema pide la contraseña de Ubuntu. Pégale a la persona este comando para que lo corra en su terminal y vuelve a correr preparar.sh:"
+      echo "✗ Instalar las librerías del sistema pide la contraseña del sistema. Pégale a la persona este comando para que lo corra en su terminal y vuelve a correr preparar.sh:"
       echo "$cmd"
       exit 2
     fi
