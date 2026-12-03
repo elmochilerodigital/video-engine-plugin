@@ -1,6 +1,6 @@
 ---
 name: video-engine
-description: Produce videos verticales 9:16 de marca (anuncios, redes) con el motor de video de IA Nomads — jala el motor y la marca frescos desde la nube y compone el proyecto Remotion. El footage entra de dos formas: un archivo local, o un video ya aprobado en la app identificado por su ID (la tarjeta del Planner lo lleva). Úsalo SIEMPRE que se pida crear, editar, montar o producir un video/anuncio/reel de una marca montada sobre este sistema; cuando llegue un ID de video para editar o producir ("edita este video: <id>"); cuando se pregunte qué videos hay aprobados o pendientes por producir; cuando se pida agregar motion graphics, captions, zooms o SFX a un footage de esa marca; o cuando alguien diga "iniciemos" o "sigamos el entrenamiento de <marca>" (el modo entrenamiento del motor).
+description: Produce videos verticales 9:16 de marca (anuncios, redes) con el motor de video de IA Nomads — jala el motor y la marca frescos desde la nube y compone el proyecto Remotion. El footage entra de dos formas: un archivo local, o un video ya aprobado en la app identificado por su ID (la tarjeta del Planner lo lleva). Úsalo SIEMPRE que se pida crear, editar, montar o producir un video/anuncio/reel de una marca montada sobre este sistema; cuando llegue un ID de video para editar o producir ("edita este video: <id>"); cuando se pregunte qué videos hay aprobados o pendientes por producir; cuando se pida agregar motion graphics, captions, zooms o SFX a un footage de esa marca; o cuando alguien diga "iniciemos" o "sigamos el entrenamiento de <marca>" (el modo entrenamiento del motor). También saca recortes (clips en bruto) de una llamada de testimonio ya subida a la app; úsalo SIEMPRE con "corta este testimonio: <id>", "recorta este testimonio", "saca clips del testimonio" o "qué testimonios hay para cortar".
 ---
 
 # Video Engine — bootstrap del cliente
@@ -15,6 +15,12 @@ La persona del otro lado sabe de video, no de terminales: **los tres pasos
 de abajo los corre la sesión**, no ella. A ella solo se le pide lo que la
 sesión no puede resolver (su llave, y la contraseña del Mac si falta
 Homebrew).
+
+**Si lo que piden son recortes de testimonio** ("corta este testimonio:
+<id>", "recorta este testimonio", "saca clips del testimonio", "qué
+testimonios hay para cortar"), nada de lo de abajo sobre el motor aplica:
+no se jala el motor ni se prepara la máquina. Se va directo a la sección
+**Recortes de testimonio**, casi al final.
 
 ## Sesión en la nube (sin nada instalado en el computador de la persona)
 
@@ -162,6 +168,86 @@ llave de la cuenta de un cliente nunca pasa. Con **código 0** la puerta es
 ofrece ni se describe el entrenamiento: se le dice a la persona el mensaje
 que imprime el script, en palabras simples, y se le ofrece producir sus
 videos con el flujo normal.
+
+## Recortes de testimonio
+
+La persona sube una llamada larga de testimonio en el módulo Testimonios de
+la app y la nube la transcribe. Después le dice a Claude **"Corta este
+testimonio: <id>"** (la pantalla le da esa frase lista para copiar). El
+skill lee la transcripción con el criterio de la marca, decide los clips y
+manda el plan de cortes. La nube corta y los clips aparecen en esa misma
+pantalla, donde la persona decide cuál editar, cuál mandar a Instant Cut y
+cuál descartar.
+
+**Qué cambia frente a un video:**
+
+- **No se jala el motor y no se prepara la máquina.** Ni `pull-engine.sh`
+  ni `preparar.sh`. No se instala nada y no se usa ffmpeg ni whisper:
+  transcribir y cortar es trabajo de la nube. Aquí solo corre
+  `scripts/testimonio.py`, con el python3 que ya hay.
+- **La llave es la misma.** En un computador se asegura con el Paso 1 de
+  arriba, tal cual. En una sesión en la nube no se pide: la pone el proxy.
+  Con varias marcas en la máquina se elige con `--client <marca>` (basta
+  decirlo en `contexto`: los comandos siguientes de esa llamada lo
+  recuerdan). Al nombrar una llamada la cuenta sale de ella; solo `lista`
+  pide `--cuenta <uuid>`, y solo con una llave personal que trabaja en
+  varias cuentas.
+- **En Windows**, igual que los videos: en una sesión en la nube.
+- **El skill no edita, no publica y no arma páginas de aprobación.** Entrega
+  clips en bruto con su ficha. Lo demás pasa en la app.
+
+**Arranque.** `<plugin>` es la carpeta de este SKILL.md (en un computador,
+`~/.claude/skills/video-engine`):
+
+```bash
+git -C <plugin> pull -q --ff-only 2>/dev/null || true   # el método al día; si falla, se sigue
+python3 <plugin>/scripts/testimonio.py lista            # solo si preguntan qué hay o no dieron el id
+```
+
+Después se **lee `<plugin>/recortes/METODO.md` completo y se sigue**. Ahí
+está el criterio para elegir, las reglas de corte y qué hacer en cada caso.
+El flujo, en corto (`T` es `python3 <plugin>/scripts/testimonio.py`):
+
+1. **Contexto.** `T contexto <id>` baja a `~/testimonios/<id>/` el criterio
+   de la marca, el ADN, la guía de esa llamada si la hay y la
+   transcripción.
+2. **Leer** `criterio.md`, `adn.md` y `guia.md` completos.
+3. **Mapa.** Leer `frases.txt` entero y anotar quién es quién, las zonas
+   excluidas y los momentos, con sus minutos, antes de elegir nada.
+4. **Elegir** las piezas por tipo y público, pasando cada una por la
+   atribución y las banderas rojas.
+5. **Fijar los cortes** con `T palabras <id> <inicio> <fin>` y
+   `T ajustar <id> <inicio> <fin>`: cada borde en un silencio, nunca dentro
+   de una palabra.
+6. **Validar.** Escribir `~/testimonios/<id>/plan.json` (forma en
+   `recortes/plan-ejemplo.json`) y correr `T validar <id> <plan.json>`
+   hasta que no queden errores y cada aviso esté resuelto o explicado.
+7. **Enviar.** `T enviar <id> <plan.json>`.
+8. **Esperar y verificar.** `T estado <id> --esperar` compara lo que se
+   planeó oír con lo que se oye en cada clip ya cortado y muestra cuántas
+   palabras dijo cada voz dentro del clip.
+9. **Rehacer** los que salgan en REVISAR, solo esos, con
+   `T enviar <id> <plan-rehacer.json> --modo agregar`.
+10. **Cerrar.** Decirle a la persona que los clips ya están en el módulo
+    Testimonios de la app y resumir en una tabla corta número, título,
+    duración y tipo.
+
+**Tres reglas que no esperan al método:**
+
+- **Lo que la persona pide al encargar el corte manda** ("quiero solo
+  momentos donde hable de X", "hazme tres") sobre el criterio por defecto.
+  Nunca manda sobre las banderas rojas ni sobre los topes de la guía.
+- **Si la cuenta no tiene criterio de testimonios**, se le dice, se corta
+  con el método por defecto y se le sugiere crearlo en ADN de Marca (el
+  brief "Criterio de testimonios"; su plantilla está en
+  `recortes/CRITERIO-PLANTILLA.md`).
+- **Con guía, la guía se corta al pie de la letra.** Las ideas propias van
+  aparte, como versión `propuesta` con el mismo número, diciendo qué cambia
+  y por qué.
+
+Si un comando falla, su única línea dice la causa y qué hacer: se le
+cuenta a la persona en palabras simples. Nunca se le pide pegar una llave
+en el chat de una sesión en la nube.
 
 ## Notas
 

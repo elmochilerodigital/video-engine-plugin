@@ -55,6 +55,31 @@ sesión de Claude Code en la nube de Anthropic. El instalador que preparaba
 el computador con un Linux adentro se retiró el 2026-12-03 y no vuelve: el
 motor no pide instalar ningún sistema en el computador de nadie.
 
+## Recortes de testimonio
+
+El mismo skill saca clips en bruto de una llamada larga de testimonio. La
+persona sube la llamada en el módulo Testimonios de la app, la nube la
+transcribe, y en una sesión de Claude pide:
+
+> "Corta este testimonio: <id>"
+
+Claude lee la transcripción con el criterio de testimonios de la marca (un
+brief de su ADN de Marca), elige los clips, fija cada corte en un silencio
+y manda el plan. La nube corta, vuelve a transcribir cada clip para
+verificarlo y los deja en la pantalla del módulo, donde se decide cuál
+editar, cuál mandar a Instant Cut y cuál descartar.
+
+Para esto no se descarga el motor ni se instala nada: solo corre
+[`scripts/testimonio.py`](scripts/testimonio.py), con python3 estándar y la
+misma llave. Lo que hay en [`recortes/`](recortes/):
+
+- `METODO.md`: el método que sigue Claude, sin marca. Qué es un buen clip,
+  cómo se recorre la llamada, atribución, lo que no entra nunca, reglas de
+  corte y qué hacer cuando el cliente manda una guía.
+- `CRITERIO-PLANTILLA.md`: la plantilla en blanco del brief "Criterio de
+  testimonios" que llena cada marca.
+- `plan-ejemplo.json`: la forma del plan de cortes.
+
 ## Cómo funciona
 
 - El **motor** (privado) y la **marca** (Supabase) se jalan frescos con tu

@@ -1,0 +1,36 @@
+{
+  "clips": [
+    {
+      "n": 1,
+      "version": "criterio",
+      "titulo": "La rutina y las correcciones que la llevaron a presentar sola",
+      "tipo": "evidencia",
+      "publico": "audiencia informada",
+      "duda": "¿Qué recibe en concreto un alumno y qué tiene que hacer con eso?",
+      "gancho": "Le pedía a un compañero que hablara por ella en las reuniones",
+      "tramos": [[1815.91, 1856.4]],
+      "cuidados": "Evidencia explícita de la rutina diaria y de la tutoría semanal. Los dos meses son su caso, no un plazo, y no van en el titular. Se oye un «claro» de quien entrevista en el segundo 18 del clip.",
+      "subtitulos": "ruta quince → Rutina 15; tutoria → tutoría",
+      "cierre": "¿Qué reunión te gustaría dirigir a ti?",
+      "que_cambia": "",
+      "empezar": true,
+      "texto_esperado": "yo llevaba tres años estudiando por mi cuenta y no pasaba de lo básico ... no fue perfecto pero me entendieron"
+    },
+    {
+      "n": 1,
+      "version": "propuesta",
+      "titulo": "La rutina y las correcciones que la llevaron a presentar sola",
+      "tipo": "evidencia",
+      "publico": "audiencia informada",
+      "duda": "¿Qué recibe en concreto un alumno y qué tiene que hacer con eso?",
+      "gancho": "Le pedía a un compañero que hablara por ella en las reuniones",
+      "tramos": [[1815.91, 1826.26], [1827.4, 1833.99], [1835.25, 1855.38]],
+      "cuidados": "Evidencia explícita de la rutina diaria y de la tutoría semanal. Los dos meses son su caso, no un plazo, y no van en el titular.",
+      "subtitulos": "ruta quince → Rutina 15; tutoria → tutoría",
+      "cierre": "¿Qué reunión te gustaría dirigir a ti?",
+      "que_cambia": "Quita una traba al hablar, el «claro» de quien entrevista y una espera de dos segundos, y termina en «presenté yo sola el informe». Así la voz es solo de ella y la idea cierra en el resultado.",
+      "empezar": true,
+      "texto_esperado": "yo llevaba tres años estudiando por mi cuenta y no pasaba de lo básico ... presenté yo sola el informe del trimestre"
+    }
+  ]
+}
