@@ -92,9 +92,9 @@ Copia el ID del video desde su tarjeta en el Planner y escribe:
 
 > edita este video: `<el id de la tarjeta>`
 
-La sesión revisa sola que todo responde, descarga el motor y te pregunta
-una sola cosa: si lo quieres **exprés** (lo hace entero y lo deja en la
-tarjeta para revisar) o **asistida** (te lo va mostrando por partes).
+La sesión revisa sola que todo responde, descarga el motor y hace el video
+entero sin preguntarte nada: lo deja en la tarjeta para revisar, y los
+cambios se piden desde ahí, todos en una misma ronda.
 Desde ahí, la tarjeta en el Planner te dice en qué va; el video terminado
 llega a la misma tarjeta, en *Revisar*.
 
