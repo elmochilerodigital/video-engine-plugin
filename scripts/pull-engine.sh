@@ -68,7 +68,6 @@ VER="(sin VERSION)"
 echo ""
 echo "✅ Motor actualizado en: $DEST"
 echo "   canal: $CHANNEL · versión: $VER"
-echo "   componer un video: $DEST/scripts/setup.sh <dest> <brand-pack> [footage]"
 
 # Sesiones del motor en el OS: en una máquina de entrenamiento con una llave
 # que entrena formatos, el hook queda puesto (y se quita si ya no). Lo que

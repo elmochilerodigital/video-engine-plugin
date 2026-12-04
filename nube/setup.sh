@@ -56,6 +56,11 @@ fi
 
 # El plugin como skill del usuario (la sesión además lo tiene como repo).
 SKILLS="${HOME:-/root}/.claude/skills"
+# Si la copia ya está (la imagen guardada dura unos siete días), se pone al
+# día: si no, la sesión leería una guía de hace una semana.
+if [ -d "$SKILLS/video-engine/.git" ]; then
+  git -C "$SKILLS/video-engine" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  no se pudo poner al día la copia del skill (la sesión lo tiene igual como repositorio)"
+fi
 if [ ! -f "$SKILLS/video-engine/SKILL.md" ]; then
   paso "skill video-engine en $SKILLS"
   mkdir -p "$SKILLS"

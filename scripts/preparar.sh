@@ -23,6 +23,15 @@ set -e
 REVISAR=""
 [ "${1:-}" = "--revisar" ] && REVISAR=1
 
+# En una sesión en la nube no se prepara nada aquí: lo que la sesión
+# necesita lo deja el script del entorno (nube/setup.sh). Si esto corriera
+# allá por error, intentaría Homebrew en la máquina de la nube.
+# shellcheck disable=SC1091
+if [ -f "$(dirname "$0")/_nube_sesion.sh" ] && . "$(dirname "$0")/_nube_sesion.sh" && nube_sesion; then
+  echo "✓ Sesión en la nube ($(nube_sesion_motivo)): no se prepara nada aquí."
+  exit 0
+fi
+
 SISTEMA="$(uname -s 2>/dev/null || echo desconocido)"
 case "$SISTEMA" in
   Darwin) PLATAFORMA=mac ;;

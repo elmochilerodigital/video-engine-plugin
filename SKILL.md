@@ -11,10 +11,10 @@ cada video. Nada del proceso se decide aquí — así los arreglos y mejoras
 llegan solos, sin reinstalar este plugin. (El plugin además se
 auto-actualiza al jalar el motor.)
 
-La persona del otro lado sabe de video, no de terminales: **los tres pasos
-de abajo los corre la sesión**, no ella. A ella solo se le pide lo que la
-sesión no puede resolver (su llave, y la contraseña del Mac si falta
-Homebrew).
+La persona del otro lado sabe de video, no de terminales. Produce en una
+**sesión en la nube** (la sección que sigue): ahí no se instala nada ni se
+le pide nada técnico. Los pasos 0 y 1 de más abajo son solo para un Mac del
+equipo de IA Nomads; a un cliente nunca se le proponen.
 
 **Si lo que piden son recortes de un video largo** ("saca los clips de
 este video: <id>", "corta este video: <id>", "corta este testimonio:
@@ -97,10 +97,10 @@ el video se hace en una sesión en la nube y se le acompaña con los pasos de
 ID de la tarjeta). Nunca se le propone instalar un Linux, una máquina
 virtual ni ningún otro sistema en su computador.
 
-## Paso 0 · Preparar la máquina (la sesión lo corre, una vez)
+## Paso 0 · Preparar la máquina (solo un Mac del equipo de IA Nomads)
 
-(Solo en el computador de la persona; en una sesión en la nube este paso y
-el siguiente no existen: ver arriba.)
+(Nunca en el computador de un cliente: el cliente produce en la nube. En
+una sesión en la nube este paso y el siguiente no existen: ver arriba.)
 
 ```bash
 bash ~/.claude/skills/video-engine/scripts/preparar.sh

@@ -116,6 +116,12 @@ Claude: no llegan a la tarjeta.
   quieres agregar una foto o una canción, súbela al *Material de apoyo* de
   la tarjeta (o pega el link de Drive) y díselo a Claude. Un archivo
   arrastrado al chat no llega a la tarjeta y no entra al video.
+- **Después de revisar en la tarjeta, vuelve a la sesión.** Cuando
+  envíes las correcciones o apruebes el video, abre la misma sesión de
+  ese video y escribe *aplica las correcciones de la tarjeta* (o *ya lo
+  aprobé, entrega el final*). Si la sesión seguía encendida las toma sola;
+  si la máquina se apagó mientras revisabas, esa frase la despierta. Las
+  correcciones se piden todas juntas en una misma ronda.
 - **Si la sesión estuvo quieta mucho rato**, la máquina de la nube se
   apaga y la conversación se conserva. Al volver a escribirle, Claude
   revisa si la carpeta del video sigue; si no, la rehace desde la nube de

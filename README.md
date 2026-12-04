@@ -21,7 +21,9 @@ sesión el skill no pide llave ni prepara la máquina: la rama "Sesión en la
 nube" de `SKILL.md` lo dice. `scripts/diagnostico.sh` responde en una línea
 si el gateway contesta 200 desde la sesión.
 
-## En el computador (Mac)
+## En el computador (solo el equipo de IA Nomads, Mac)
+
+Nunca para un cliente: el cliente produce en la nube (arriba).
 
 Es un skill de carpeta. Se instala clonando este repo en la carpeta de skills:
 
