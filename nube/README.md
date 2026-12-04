@@ -16,6 +16,7 @@ línea:
 | `nryqfezguccbmvukqxel.supabase.co` | los archivos firmados que el gateway entrega: footage de la tarjeta, logo y sonidos de la marca, aportes, fichas de formato |
 | `storage.googleapis.com` | subir el paquete delgado a la nube de IA Nomads y bajar lo que sale (hojas, gate, pedacitos) |
 | `raw.githubusercontent.com` | archivos sueltos de este plugin |
+| `github.com` | el script de preparación clona este plugin como skill; sin repositorio en la sesión es la única vía por la que llega |
 
 El gateway queda además como host del secreto de red (bloque 3): por esa
 vía se alcanza aunque no estuviera en la lista.

@@ -60,6 +60,7 @@ app.ianomads.com
 nryqfezguccbmvukqxel.supabase.co
 storage.googleapis.com
 raw.githubusercontent.com
+github.com
 ```
 
 **Bloque 2 · Script de preparación.** Pega en *Setup script* el contenido

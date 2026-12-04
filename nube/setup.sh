@@ -54,18 +54,19 @@ if ! tiene_py; then
     || echo "⚠️  no se pudieron instalar Pillow y numpy"
 fi
 
-# El plugin como skill del usuario (la sesión además lo tiene como repo).
+# El plugin como skill del usuario. Es la vía por la que llega a la sesión:
+# el entorno puede no tener ningún repositorio (necesita github.com en la red).
 SKILLS="${HOME:-/root}/.claude/skills"
 # Si la copia ya está (la imagen guardada dura unos siete días), se pone al
 # día: si no, la sesión leería una guía de hace una semana.
 if [ -d "$SKILLS/video-engine/.git" ]; then
-  git -C "$SKILLS/video-engine" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  no se pudo poner al día la copia del skill (la sesión lo tiene igual como repositorio)"
+  git -C "$SKILLS/video-engine" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  no se pudo poner al día la copia del skill (¿falta github.com en los dominios del entorno?)"
 fi
 if [ ! -f "$SKILLS/video-engine/SKILL.md" ]; then
   paso "skill video-engine en $SKILLS"
   mkdir -p "$SKILLS"
   git clone -q --depth 1 https://github.com/elmochilerodigital/video-engine-plugin.git "$SKILLS/video-engine" >/dev/null 2>&1 \
-    || echo "⚠️  no se pudo clonar el plugin como skill (la sesión lo tiene igual como repositorio)"
+    || echo "⚠️  no se pudo clonar el plugin como skill (¿falta github.com en los dominios del entorno?)"
 fi
 
 # Las marcas de "esto es la nube": el motor y el plugin no piden llave ni
