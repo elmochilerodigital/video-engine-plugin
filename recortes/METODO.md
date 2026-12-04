@@ -1,13 +1,40 @@
 # Recortes de testimonio · el método
 
-Una marca graba llamadas largas con personas que ya usaron lo que vende. De
-cada llamada salen clips en bruto que se entienden solos. Este documento es
+Una marca graba videos largos con personas que ya usaron lo que vende. De
+cada video salen clips en bruto que se entienden solos. Este documento es
 el método para elegirlos y cortarlos. Vale para cualquier marca: lo que es
 de una marca (qué busca, a quién le habla, qué no puede decir) llega en su
 **criterio de testimonios**, un brief de su ADN de Marca que se lee en cada
 corrida.
 
-Se lee completo antes de cortar y se sigue en orden.
+Se lee completo antes de cortar y se sigue en orden. Aquí "llamada" es el
+video largo, tenga la forma que tenga.
+
+## Qué regla vive aquí y cuál no
+
+Una regla entra a este método solo si pasa esta prueba: **vale para el
+testimonio de cualquier marca, de cualquier rubro, en cualquier forma**. Si
+no la pasa, no va aquí.
+
+| La regla… | Dónde vive |
+|---|---|
+| Vale para cualquier marca y cualquier testimonio | En este método, sin condición |
+| Vale para cualquier marca, pero solo en una forma de video | En este método, con su condición escrita: **[Solo en conversación]** |
+| Es de una marca (sus tipos de clip, sus límites, sus palabras, sus etapas) | En su criterio o en el brief de su producto. Nunca aquí |
+
+Un testimonio llega en una de dos formas, y lo primero que se decide al
+leerlo es cuál:
+
+- **Conversación:** alguien entrevista o conversa con quien da el
+  testimonio. Hay más de una voz.
+- **Una sola persona:** quien da el testimonio habla a cámara, sin nadie
+  que pregunte. Hay una voz.
+
+Las reglas marcadas **[Solo en conversación]** se saltan completas cuando
+habla una sola persona: no se buscan voces que quitar, ni preguntas, ni
+frases de quien entrevista. Todo lo demás aplica igual en las dos formas.
+Si al escribir o corregir este método una regla nombra a una marca, un
+rubro o un caso, está en el lugar equivocado.
 
 ## Qué hace el skill y qué no
 
@@ -117,7 +144,7 @@ puede venir vacía):
 
 | Sección | Para qué se usa |
 |---|---|
-| Cómo son estas llamadas | Saber quién entrevista y a quién, y reconocer las voces |
+| Cómo son estas llamadas | Saber si es una conversación o una sola persona hablando, quién es quién y de qué se habla |
 | Qué clips quieres sacar | Los tipos de clip de la marca, del más al menos importante, y qué tiene que pasar en cada uno. Reemplazan a los tres por defecto y son también las lentes con las que se recorre la llamada |
 | Qué no debe salir nunca | Banderas rojas y topes de la marca, y lo que no se le puede acreditar. Se suman a los genéricos |
 
@@ -142,8 +169,10 @@ nunca nombran a la marca. Cada línea es `[HH:MM:SS.cc] V0: texto`.
 Mientras se lee se escribe `~/testimonios/<id>/mapa.md` con tres cosas,
 **antes de elegir nada**:
 
-1. **Quién es quién.** Qué voz es la de quien entrevista y cuál la de quien
-   da el testimonio (por lo que dicen, no por el número de la voz).
+1. **Qué forma tiene y quién es quién.** Si es una conversación o una sola
+   persona hablando. **[Solo en conversación]** qué voz es la de quien
+   entrevista y cuál la de quien da el testimonio (por lo que dicen, no por
+   el número de la voz).
 2. **Zonas excluidas**, con sus minutos y el motivo. Primero se marca lo
    que no entra, para no enamorarse de un pasaje prohibido.
 3. **Momentos**, con sus minutos, por cada lente del criterio («Qué clips quieres sacar», y «Momentos a rastrear» si el criterio la trae).
@@ -151,7 +180,7 @@ Mientras se lee se escribe `~/testimonios/<id>/mapa.md` con tres cosas,
 
 | # | Lente | Qué se busca | Cómo se usa |
 |---|---|---|---|
-| 1 | Inquietud de apertura | Una pregunta que sirva de gancho | Reemplaza los saludos. Puede ir como texto en pantalla |
+| 1 | Inquietud de apertura | Una pregunta o una frase que sirva de gancho, la haga quien entrevista o la diga la propia persona | Reemplaza los saludos. Puede ir como texto en pantalla |
 | 2 | Punto de partida | Quién era la persona antes y por qué buscó algo | Identificación |
 | 3 | Episodio central | La dificultad real | Da contexto. Si pasa de un minuto, se monta o se divide |
 | 4 | Preparación y acción | Lo que la marca le dio y lo que la persona hizo con eso | Es el material más fuerte |
@@ -239,12 +268,14 @@ toma entera.
    escrita en `gancho`, no en los tramos.
 4. **Se quitan** esperas, repeticiones y trabas al hablar ("tengo, tengo",
    "a la oficina, perdón, a la casa"), partiendo el tramo en dos.
-5. **La voz de quien entrevista se quita** cuando interrumpe o comenta. Su
-   pregunta solo se deja si el clip no se entiende sin ella; casi siempre
-   la reemplaza un texto en pantalla, que se sugiere en `gancho`. Excepción:
-   una pregunta corta puede abrir un clip de identificación si ella es el
-   gancho. Si el criterio trae una sección «Voces», manda sobre esto. Cuando esa voz se
-   queda, se anota en `cuidados`.
+5. **[Solo en conversación] La voz de quien entrevista.** Sus
+   interrupciones y sus comentarios se quitan siempre. Su **pregunta se
+   deja cuando el clip gana con ella**: le da el contexto que la respuesta
+   necesita o sirve de gancho. Se quita cuando la respuesta se entiende
+   sola; entonces un texto en pantalla puede hacer de pregunta, y se
+   sugiere en `gancho`. Cuando esa voz se queda, se anota en `cuidados`
+   cuál es y por qué. Si el criterio trae una sección «Voces», manda sobre
+   esto.
 6. **Se conservan las frases que equilibran** ("no todos los casos son
    iguales", "igual hubo problemas"). Si el clip toca tiempos, cifras o
    resultados y no hay frase que equilibre, `cuidados` pide el texto en
@@ -350,11 +381,12 @@ que la `V0` de ahí no es la `V0` de la llamada. Lo que se lee es el
 reparto, no el número:
 
 - Una sola voz, o una segunda con 3 palabras o menos (un "sí", un "claro"):
-  bien.
+  bien. En un video de una sola persona siempre es así.
 - Una segunda voz con más de 3 palabras: el clip sale en REVISAR, salvo que
   `cuidados` ya dijera que esa voz se deja (basta que nombre la voz, la
-  pregunta o a quien entrevista). Se parte el tramo para quitarla, o se
-  deja a propósito y se escribe en `cuidados` por qué.
+  pregunta o a quien entrevista). Si es una pregunta que el clip necesita,
+  se deja a propósito y se escribe en `cuidados` por qué; si es una
+  interrupción o un comentario, se parte el tramo para quitarla.
 - Si sale como AVISO y no como REVISAR, es que en esta carpeta no hay
   registro del plan enviado: se lee lo que se oyó y se decide igual.
 - `sin verificar todavía`: la nube aún no contó las voces de ese clip.
@@ -420,7 +452,8 @@ Es lo que más cuida una marca.
    intermediarios, ni un resultado que llegó por contactos propios.
 3. **Las estrategias de la persona son suyas.** Lo que hizo por iniciativa
    propia no es algo que le enseñó la marca, aunque se parezca.
-4. **Lo que dice quien entrevista sobre la marca no es testimonio.** Puede
+4. **[Solo en conversación] Lo que dice quien entrevista sobre la marca no
+   es testimonio.** Puede
    servir como mensaje de marca en la edición, nunca como si lo dijera
    quien da el testimonio. Si no está claro quién dice una frase, se anota
    en `cuidados` que hay que confirmarlo oyendo.
@@ -450,7 +483,7 @@ todas:
 | **Requisitos legales, trámites, edades, precios y pagos** contados como regla | Un relato viejo no es la norma vigente, y cambia por país y por fecha |
 | Resultados personales (nivel, empleo, ingresos) como resultado garantizado | Se dejan como su experiencia, nunca como titular |
 | Generalizaciones de mercado sin respaldo | Dato que nadie puede sostener |
-| Lo que diga quien entrevista sobre la marca, presentado como testimonio | No lo dijo quien da el testimonio |
+| **[Solo en conversación]** Lo que diga quien entrevista sobre la marca, presentado como testimonio | No lo dijo quien da el testimonio |
 | Datos de terceros que no están en la llamada (nombre completo, empleador, salud) | No dieron su permiso |
 
 Un pasaje con bandera roja no se "arregla" recortándole la frase mala si
@@ -502,6 +535,9 @@ ni los topes de la guía.
 
 ## Cuando las voces no se distinguen
 
+**[Solo en conversación]** En un video de una sola persona no hay voces que
+separar y esta sección no aplica.
+
 La transcripción separa las voces sola y a veces falla. Se nota cuando
 `contexto` muestra una sola voz en una llamada de dos personas, cuando una
 voz tiene muy pocas palabras, o cuando en `palabras` la voz cambia a mitad
@@ -544,8 +580,9 @@ corta ninguna hasta que ella elija.
 - [ ] Dura lo que pide el rango en bruto.
 - [ ] Ninguna palabra quedó cortada: `estado` dio OK, o el REVISAR está
       explicado.
-- [ ] No tiene la voz de quien entrevista, salvo que sea necesaria y esté
-      anotada en `cuidados`.
+- [ ] **[Solo en conversación]** No tiene interrupciones ni comentarios de
+      quien entrevista; si se dejó su pregunta es porque el clip gana con
+      ella, y está anotada en `cuidados`.
 - [ ] Lo que se le acredita a la marca lo dice la persona explícitamente.
 - [ ] No tiene banderas rojas ni cruza ningún tope.
 - [ ] Si toca tiempos, cifras o resultados, conserva la frase que equilibra
