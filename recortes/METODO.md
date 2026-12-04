@@ -30,7 +30,7 @@ de trabajo de cada llamada es `~/testimonios/<id>/`.
 De mayor a menor. Lo de arriba nunca cede ante lo de abajo.
 
 1. **Banderas rojas y topes duros.** Los topes y exclusiones de la guía,
-   las banderas de la marca (sección 7 de su criterio) y las genéricas de
+   las banderas de la marca («Qué no debe salir nunca», en su criterio) y las genéricas de
    este método. No los cruza una idea propia ni una instrucción dicha en el
    chat.
 2. **Lo que la persona pide al encargar el corte** ("solo momentos donde
@@ -52,6 +52,13 @@ El ADN (`adn.md`) no decide cortes. Sirve para entender a quién le habla la
 marca, con qué palabras y qué promete, y para escribir títulos y ganchos en
 su voz.
 
+El brief del producto (`producto.md`) llega cuando el criterio está asociado
+a un producto o servicio: esos testimonios hablan de él. De ahí salen el
+público de cada clip, la promesa y el método (qué cuenta como evidencia) y
+su diccionario (cómo se escriben los nombres y términos que la transcripción
+suele fallar). Tampoco decide cortes: le da contexto al criterio. Sin
+`producto.md`, todo eso se lee del ADN.
+
 ## Qué es un buen clip
 
 Una pieza independiente que se entiende sin haber visto la llamada.
@@ -71,7 +78,7 @@ Una pieza independiente que se entiende sin haber visto la llamada.
   débil y no se entrega.
 - **Duración en bruto: 25 a 55 s. Ideal: 35 a 50 s.** El video terminado no
   pasa de 60 s contando la apertura y el cierre que pone la edición. La
-  marca puede cambiar el rango en la sección 9 de su criterio; entonces se
+  marca puede cambiar el rango en su criterio (una sección «Duración y cantidad», si la trae); entonces se
   usa el suyo (`--min` y `--max` al validar y al enviar). El rango es del
   método y salirse de él es un aviso local. El servidor acepta cualquier
   clip de 8 a 90 s, así que el rango de una marca tiene que caber ahí.
@@ -84,7 +91,8 @@ Una pieza independiente que se entiende sin haber visto la llamada.
 T contexto <id>
 ```
 
-Baja `criterio.md`, `adn.md`, `guia.md` (si hay), `frases.txt`,
+Baja `criterio.md`, `producto.md` (si el criterio tiene producto), `adn.md`,
+`guia.md` (si hay), `frases.txt`,
 `palabras.json`, `silencios.json` y `contexto.json`, y resume qué llegó. De
 ese resumen salen tres decisiones:
 
@@ -101,24 +109,29 @@ ese resumen salen tres decisiones:
 Si `contexto` falla, su línea dice la causa y qué hacer. No se sigue sin
 transcripción.
 
-## Paso 2 · Leer el criterio, el ADN y la guía
+## Paso 2 · Leer el criterio, el producto, el ADN y la guía
 
-Completos, antes de abrir la transcripción. El criterio llega con estas
-secciones (cualquiera puede venir vacía):
+Completos, antes de abrir la transcripción. El criterio es corto a propósito:
+solo dice lo que nadie más puede saber. Trae tres secciones (cualquiera
+puede venir vacía):
 
-| # | Sección | Para qué se usa |
-|---|---|---|
-| 1 | La llamada | Saber quién entrevista y a quién, y reconocer las voces |
-| 2 | Qué buscamos, en orden de prioridad | Los tipos de clip de la marca. Reemplazan a los tres por defecto |
-| 3 | Para quién es cada clip | Los públicos. Cada clip lleva uno |
-| 4 | Momentos a rastrear | Las lentes con las que se recorre la llamada |
-| 5 | Método o promesa y qué cuenta como evidencia | Qué frase prueba cada parte de lo que la marca ofrece |
-| 6 | Atribución | Qué se le puede acreditar a la marca y qué no |
-| 7 | Qué no entra nunca | Banderas rojas y topes de la marca. Se suman a los genéricos |
-| 8 | Reglas de títulos y ganchos | Palabras vetadas, términos que hay que explicar |
-| 9 | Duración y cantidad | Rango en bruto y cuántos clips |
-| 10 | Voces | A quién se le quita la voz y cuándo se deja |
-| 11 | Palabras que la transcripción suele fallar | Para leer bien y para el campo `subtitulos` |
+| Sección | Para qué se usa |
+|---|---|
+| Cómo son estas llamadas | Saber quién entrevista y a quién, y reconocer las voces |
+| Qué clips quieres sacar | Los tipos de clip de la marca, del más al menos importante, y qué tiene que pasar en cada uno. Reemplazan a los tres por defecto y son también las lentes con las que se recorre la llamada |
+| Qué no debe salir nunca | Banderas rojas y topes de la marca, y lo que no se le puede acreditar. Se suman a los genéricos |
+
+Todo lo demás (públicos, promesa y evidencia, títulos y ganchos, duración y
+cantidad, voces, palabras difíciles) sale del brief del producto, del ADN o
+de este método por defecto.
+
+**Criterios escritos antes.** Un criterio viejo puede traer además otras
+secciones con su nombre: «Para quién es cada clip», «Método o promesa de la
+marca y qué cuenta como evidencia», «Reglas de títulos y ganchos», «Duración
+y cantidad», «Voces», «Palabras que la transcripción suele fallar»,
+«Momentos a rastrear», «Atribución» o «Qué hace mejor a un testimonio». Si
+vienen, mandan sobre el producto, el ADN y este método en lo que dicen. Las
+secciones se reconocen por su nombre, no por su número.
 
 ## Paso 3 · Mapa de la llamada
 
@@ -133,7 +146,7 @@ Mientras se lee se escribe `~/testimonios/<id>/mapa.md` con tres cosas,
    da el testimonio (por lo que dicen, no por el número de la voz).
 2. **Zonas excluidas**, con sus minutos y el motivo. Primero se marca lo
    que no entra, para no enamorarse de un pasaje prohibido.
-3. **Momentos**, con sus minutos, por cada lente del criterio (sección 4).
+3. **Momentos**, con sus minutos, por cada lente del criterio («Qué clips quieres sacar», y «Momentos a rastrear» si el criterio la trae).
    Si la marca no las define, se usan estas ocho:
 
 | # | Lente | Qué se busca | Cómo se usa |
@@ -148,14 +161,14 @@ Mientras se lee se escribe `~/testimonios/<id>/mapa.md` con tres cosas,
 | 8 | Invitación | Casi nunca está | El llamado a la acción lo pone la edición, no el corte |
 
 No tienen que estar todas ni en orden. Si la marca tiene un método con
-etapas (sección 5), una etapa se marca **solo** donde la persona dice
+etapas (en `producto.md` o en el criterio), una etapa se marca **solo** donde la persona dice
 explícitamente que recibió eso. Una llamada no tiene que probar todas las
 etapas: forzarlo convierte suposiciones en testimonios.
 
 ## Paso 4 · Elegir
 
 Sobre el mapa se eligen las candidatas, cada una con su ventana aproximada,
-su tipo y su público. Los tipos los define la marca (sección 2). Si no los
+su tipo y su público. Los tipos los define la marca («Qué clips quieres sacar»). Si no los
 define, son estos tres, en este orden de prioridad:
 
 | Prioridad | Tipo | Qué tiene que pasar en el clip |
@@ -164,7 +177,7 @@ define, son estos tres, en este orden de prioridad:
 | 2 | **identificación** | Alguien como el público se pregunta si esto es para ella o para él |
 | 3 | **utilidad** | Responde una duda concreta con su propia experiencia |
 
-Cada clip lleva **un** público (sección 3). Por defecto hay dos: **audiencia
+Cada clip lleva **un** público (los del brief del producto, `producto.md`, o los que nombre el criterio). Por defecto hay dos: **audiencia
 potencial** (apenas lo considera, no conoce bien el tema, se pregunta si
 encaja con su vida) y **audiencia informada** (ya averigua cómo hacerlo y
 busca la respuesta a una duda concreta). La reacción que se busca es que
@@ -230,7 +243,7 @@ toma entera.
    pregunta solo se deja si el clip no se entiende sin ella; casi siempre
    la reemplaza un texto en pantalla, que se sugiere en `gancho`. Excepción:
    una pregunta corta puede abrir un clip de identificación si ella es el
-   gancho. La sección 10 del criterio manda sobre esto. Cuando esa voz se
+   gancho. Si el criterio trae una sección «Voces», manda sobre esto. Cuando esa voz se
    queda, se anota en `cuidados`.
 6. **Se conservan las frases que equilibran** ("no todos los casos son
    iguales", "igual hubo problemas"). Si el clip toca tiempos, cifras o
@@ -275,7 +288,7 @@ dónde empieza el primer tramo. El gancho de texto es el letrero y es
 editorial: va en `gancho`. El gancho visual es de la edición y no se toca
 aquí.
 
-**Títulos y ganchos.** Mandan las reglas de la sección 8 del criterio. Las
+**Títulos y ganchos.** Si el criterio trae «Reglas de títulos y ganchos», mandan. Las
 genéricas valen siempre:
 
 - Sin promesas ni absolutos ("siempre", "nunca", "garantizado", "todo el
@@ -417,12 +430,13 @@ Es lo que más cuida una marca.
 "me dieron…", "me ayudaron…", "me enseñaron…" o un equivalente claro, el
 clip no es de evidencia. Puede ser de identificación o de utilidad.
 
-La sección 6 del criterio dice qué más se puede y qué no en esa marca, y la
-sección 5 qué cuenta como evidencia de cada parte de su método.
+«Qué no debe salir nunca» dice qué no se le puede acreditar a esa marca, y
+el brief del producto (`producto.md`) qué promete y cuál es su método: de
+ahí sale qué cuenta como evidencia de cada parte.
 
 ## Qué no entra nunca
 
-Las banderas rojas de la marca (sección 7) se suman a estas, que valen para
+Las banderas rojas de la marca («Qué no debe salir nunca») se suman a estas, que valen para
 todas:
 
 | Bandera | Por qué |
@@ -444,7 +458,7 @@ lo que queda cambia el sentido de lo que la persona dijo.
 
 **Topes duros.** Un tope es un punto que el corte no cruza: "no pasar de
 38:25", "parar antes de que hable de precios". Los ponen la guía, la
-sección 7 del criterio o una bandera roja de este método. El corte para
+«Qué no debe salir nunca» del criterio o una bandera roja de este método. El corte para
 antes aunque la frase siga, en la última pausa anterior. Cruzar un tope
 "por medio segundo" es cruzarlo.
 
@@ -495,7 +509,7 @@ de una frase.
 
 1. Se decide quién habla **por el contenido**: quien saluda, presenta y
    pregunta es quien entrevista; quien cuenta su historia en primera
-   persona da el testimonio. La sección 1 del criterio dice quiénes son.
+   persona da el testimonio. «Cómo son estas llamadas», en el criterio, dice quiénes son.
 2. Los bordes se ponen en los cambios de turno que se leen en el texto
    (fin de pregunta, inicio de respuesta), no en la etiqueta de voz.
 3. El reparto de voces de `validar` se toma como pista, no como prueba. El

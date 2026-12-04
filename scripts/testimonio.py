@@ -1054,9 +1054,13 @@ def cmd_contexto(args):
 
     criterio = resp.get("criterio") if isinstance(resp.get("criterio"), dict) else None
     hay_criterio = bool(criterio and str(criterio.get("contenido") or "").strip())
+    producto = resp.get("producto") if isinstance(resp.get("producto"), dict) else None
+    hay_producto = bool(producto and str(producto.get("contenido") or "").strip())
     textos = (
         ("criterio.md", a_markdown(criterio.get("nombre") or "Criterio de testimonios", criterio.get("contenido")) if hay_criterio else None),
         ("adn.md", a_markdown("", resp.get("adn")) if str(resp.get("adn") or "").strip() else None),
+        # El brief del producto al que está asociado el criterio, si lo tiene.
+        ("producto.md", a_markdown(producto.get("nombre") or "Producto", producto.get("contenido")) if hay_producto else None),
         ("guia.md", a_markdown("", t.get("guia")) if str(t.get("guia") or "").strip() else None),
     )
     for nombre, txt in textos:
@@ -1085,7 +1089,9 @@ def cmd_contexto(args):
         print("  Criterio   NO HAY criterio de testimonios en esta cuenta: se corta con el método por defecto, se le dice "
               "a la persona y se le sugiere crearlo en ADN de Marca")
     print("  ADN        %s" % ("adn.md" if textos[1][1] else "no llegó ADN de marca"))
-    print("  Guía       %s" % ("guia.md · HAY GUÍA: la versión criterio corta exactamente lo que dice" if textos[2][1]
+    print("  Producto   %s" % ("«%s» → producto.md" % (producto.get("nombre") or "Producto") if hay_producto
+                               else "el criterio no está asociado a un producto: público, promesa y método salen del ADN"))
+    print("  Guía       %s" % ("guia.md · HAY GUÍA: la versión criterio corta exactamente lo que dice" if textos[3][1]
                                else "sin guía para esta llamada"))
     if clips:
         prop = sum(1 for c in clips if c.get("version") == "propuesta")
@@ -1094,7 +1100,7 @@ def cmd_contexto(args):
         print("  Clips      ninguno todavía")
     print("  Archivos   frases.txt (%s intervenciones) · palabras.json (%s palabras) · silencios.json (%s silencios%s)" %
           (miles(lineas), miles(len(palabras)), miles(len(sil)), "" if hay_sil else ", sin medir"))
-    print("  Sigue      lee completos criterio.md, adn.md, guia.md y frases.txt antes de elegir nada")
+    print("  Sigue      lee completos criterio.md, producto.md, adn.md, guia.md y frases.txt (los que hayan llegado) antes de elegir nada")
     return 0
 
 
