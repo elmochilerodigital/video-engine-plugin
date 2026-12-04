@@ -20,18 +20,30 @@ Crea una cuenta en [github.com](https://github.com) si no tienes. No vas a
 programar nada: Claude la usa para abrir, en la nube, la carpeta con el
 "arrancador" del motor. La cuenta gratuita sirve.
 
-## 3 · Conectar GitHub en claude.ai/code
+## 3 · Tu repositorio y claude.ai/code
 
-1. Entra a [claude.ai/code](https://claude.ai/code).
-2. La primera vez te pide conectar GitHub: acepta y autoriza la aplicación
-   de Claude en tu cuenta de GitHub.
-3. Cuando te pregunte qué repositorio abrir, escribe o pega:
+Claude abre cada sesión dentro de un repositorio de tu GitHub. Creas uno
+vacío llamado `videos` y le das permiso a Claude. El motor no vive ahí: lo
+trae el script del entorno (bloque 2) cada vez que abres una sesión.
 
-   ```text
-   elmochilerodigital/video-engine-plugin
-   ```
+1. En [github.com](https://github.com) toca **New repository**. Nombre
+   `videos`, marca **Private** y **Add a README file**, y toca **Create
+   repository**.
+2. Entra a [claude.ai/code](https://claude.ai/code). La primera vez te pide
+   conectar GitHub: acepta y autoriza la aplicación de Claude.
+3. Cuando GitHub pregunte a qué repositorios puede entrar Claude, elige
+   **Only select repositories**, agrega `videos` y guarda.
+4. En claude.ai/code escoge `videos` como repositorio.
 
-   Es público: no hace falta pedir acceso.
+Si al escoger repositorio no aparece ninguno ("no hay repositorios que
+coincidan"), Claude todavía no tiene permiso: abre
+`github.com/settings/installations`, toca **Configure** en la fila de
+Claude, agrega `videos` en *Repository access*, guarda y recarga.
+
+Si trabajas desde la app de escritorio de Claude, en la pestaña Code crea
+el entorno en la opción **Nube**, nunca en **Local**; ahí `videos` se
+agrega dentro del mismo formulario del entorno, en *Repositorios*. Una
+sesión local corre en tu computador y no usa el motor de la nube.
 
 ## 4 · Crear el entorno (pegando tres bloques)
 
@@ -86,8 +98,8 @@ edita).
 
 ## 5 · Tu primer video
 
-Abre una sesión nueva en claude.ai/code con el repositorio
-`elmochilerodigital/video-engine-plugin` y el entorno `Motor de video`.
+Abre una sesión nueva en claude.ai/code con el repositorio `videos` y
+el entorno `Motor de video`.
 Copia el ID del video desde su tarjeta en el Planner y escribe:
 
 > edita este video: `<el id de la tarjeta>`
