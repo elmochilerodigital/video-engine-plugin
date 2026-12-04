@@ -35,6 +35,9 @@ CODE="$(curl -sS --connect-timeout 5 -m 20 -o "$TMP" -w '%{http_code}' -X POST "
   -H "content-type: application/json" -H "x-engine-secret: $ENGINE_SECRET" \
   -d '{"action":"motor-donde"}' 2>/dev/null)" || CODE=000
 DONDE="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('motor_donde') or '')" "$TMP" 2>/dev/null || true)"
+# En una sesión en la nube de Anthropic todo pinta en la nube de IA Nomads,
+# diga lo que diga la cuenta (paso.sh): decir "local" ahí solo confunde.
+if nube_sesion; then DONDE=""; fi
 case "$CODE" in
   200) echo "✓ gateway $HOST responde 200 desde esta sesión · $VIA${DONDE:+ · la cuenta pinta en: $DONDE}"; exit 0 ;;
   000) echo "✗ gateway $HOST no responde (sin red hacia él): en la nube, revisar que $HOST esté en los dominios permitidos del entorno y como host del secreto de red"; exit 1 ;;
