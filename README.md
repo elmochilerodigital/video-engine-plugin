@@ -58,10 +58,11 @@ motor no pide instalar ningún sistema en el computador de nadie.
 ## Recortes de testimonio
 
 El mismo skill saca clips en bruto de una llamada larga de testimonio. La
-persona sube la llamada en el módulo Testimonios de la app, la nube la
-transcribe, y en una sesión de Claude pide:
+persona sube la llamada en Instant Cut (Nuevo corte, De un video largo),
+la nube la transcribe, la app le da el ID del video, y en una sesión de
+Claude pide:
 
-> "Corta este testimonio: <id>"
+> "Saca los clips de este video: <id>"
 
 Claude lee la transcripción con el criterio de testimonios de la marca (un
 brief de su ADN de Marca), elige los clips, fija cada corte en un silencio

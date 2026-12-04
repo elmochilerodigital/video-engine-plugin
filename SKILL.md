@@ -1,6 +1,6 @@
 ---
 name: video-engine
-description: Produce videos verticales 9:16 de marca (anuncios, redes) con el motor de video de IA Nomads — jala el motor y la marca frescos desde la nube y compone el proyecto Remotion. El footage entra de dos formas: un archivo local, o un video ya aprobado en la app identificado por su ID (la tarjeta del Planner lo lleva). Úsalo SIEMPRE que se pida crear, editar, montar o producir un video/anuncio/reel de una marca montada sobre este sistema; cuando llegue un ID de video para editar o producir ("edita este video: <id>"); cuando se pregunte qué videos hay aprobados o pendientes por producir; cuando se pida agregar motion graphics, captions, zooms o SFX a un footage de esa marca; o cuando alguien diga "iniciemos" o "sigamos el entrenamiento de <marca>" (el modo entrenamiento del motor). También saca recortes (clips en bruto) de una llamada de testimonio ya subida a la app; úsalo SIEMPRE con "corta este testimonio: <id>", "recorta este testimonio", "saca clips del testimonio" o "qué testimonios hay para cortar".
+description: Produce videos verticales 9:16 de marca (anuncios, redes) con el motor de video de IA Nomads — jala el motor y la marca frescos desde la nube y compone el proyecto Remotion. El footage entra de dos formas: un archivo local, o un video ya aprobado en la app identificado por su ID (la tarjeta del Planner lo lleva). Úsalo SIEMPRE que se pida crear, editar, montar o producir un video/anuncio/reel de una marca montada sobre este sistema; cuando llegue un ID de video para editar o producir ("edita este video: <id>"); cuando se pregunte qué videos hay aprobados o pendientes por producir; cuando se pida agregar motion graphics, captions, zooms o SFX a un footage de esa marca; o cuando alguien diga "iniciemos" o "sigamos el entrenamiento de <marca>" (el modo entrenamiento del motor). También saca recortes (clips en bruto) de una llamada de testimonio ya subida a la app; úsalo SIEMPRE con "saca los clips de este video: <id>", "corta este video: <id>", "corta este testimonio: <id>", "recorta este testimonio", "saca clips del testimonio" o "qué testimonios hay para cortar".
 ---
 
 # Video Engine — bootstrap del cliente
@@ -16,9 +16,10 @@ de abajo los corre la sesión**, no ella. A ella solo se le pide lo que la
 sesión no puede resolver (su llave, y la contraseña del Mac si falta
 Homebrew).
 
-**Si lo que piden son recortes de testimonio** ("corta este testimonio:
-<id>", "recorta este testimonio", "saca clips del testimonio", "qué
-testimonios hay para cortar"), nada de lo de abajo sobre el motor aplica:
+**Si lo que piden son recortes de un video largo** ("saca los clips de
+este video: <id>", "corta este video: <id>", "corta este testimonio:
+<id>", "recorta este testimonio", "qué testimonios hay para cortar"; la
+app entrega solo el ID y la persona lo pega con sus palabras), nada de lo de abajo sobre el motor aplica:
 no se jala el motor ni se prepara la máquina. Se va directo a la sección
 **Recortes de testimonio**, casi al final.
 
@@ -171,9 +172,12 @@ videos con el flujo normal.
 
 ## Recortes de testimonio
 
-La persona sube una llamada larga de testimonio en el módulo Testimonios de
-la app y la nube la transcribe. Después le dice a Claude **"Corta este
-testimonio: <id>"** (la pantalla le da esa frase lista para copiar). El
+La persona sube una llamada larga de testimonio en Instant Cut (Nuevo
+corte, De un video largo) y la nube la transcribe. La pantalla le da el
+**ID del video** para copiar, y ella se lo pega a Claude con sus palabras
+("saca los clips de este video: <id>", "corta este video: <id>"). Un ID
+que llega con un pedido de clips, cortes o recortes es de aquí, no del
+flujo de producir un video. El
 skill lee la transcripción con el criterio de la marca, decide los clips y
 manda el plan de cortes. La nube corta y los clips aparecen en esa misma
 pantalla, donde la persona decide cuál editar, cuál mandar a Instant Cut y
